@@ -25,8 +25,8 @@ export function InfoSections({ sections, listClassName }: InfoSectionsProps) {
 
         return (
           <section key={section.title}>
-            <h2 className="flex items-center gap-2 text-xl font-semibold">
-              {Icon && <Icon className="size-5 text-primary" />}
+            <h2 className="flex items-center gap-2 border-b border-foreground pb-2 text-2xl font-extrabold tracking-tight">
+              {Icon && <Icon className="size-5" />}
               {section.title}
             </h2>
 

@@ -1,10 +1,15 @@
 export const siteConfig = {
   name: "Nahid Hasan",
-  title: "Frontend-focused Full-Stack Software Engineer",
+  title: "Full-Stack Software Engineer",
   summary:
-    "4+ years of remote experience building scalable web applications with React, TypeScript, Node.js, and AWS — leveraging agentic engineering to ship production-ready software efficiently.",
+    "4+ years of remote experience building data-intensive traffic-safety analytics SaaS with React, TypeScript, Node.js, and AWS serverless, serving ~2,000 government and private-sector sites.",
 
-  currentlyBuilding: "NahidArbX",
+  results: [
+    { label: "Sites served", value: "~2,000" },
+    { label: "Features and fixes shipped", value: "750+" },
+    { label: "Metric understatement fixed", value: "up to 28%" },
+    { label: "Network requests cut", value: "up to 80%" },
+  ],
 
   socials: {
     github: "https://github.com/nahidhasan830",

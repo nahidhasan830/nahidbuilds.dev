@@ -7,10 +7,11 @@ export const nowSections: InfoSection[] = [
       {
         content: (
           <>
-            <strong className="text-foreground">NahidArbX</strong> — a real-time
-            sports-market analytics platform for detecting value bets against
-            Pinnacle sharp prices, built through an agentic engineering
-            workflow.
+            Software for my own e-commerce business: an{" "}
+            <strong className="text-foreground">
+              order management dashboard
+            </strong>
+            , the storefront, and Re-Target, a customer outreach platform.
           </>
         ),
       },

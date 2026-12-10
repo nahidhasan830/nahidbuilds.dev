@@ -19,7 +19,7 @@ export default function NowPage() {
             title="What I'm doing now"
             description={
               <p>
-                Updated March 2026 - inspired by{" "}
+                Updated December 2026, inspired by{" "}
                 <ExternalLink
                   href="https://nownownow.com/about"
                   className="text-primary underline underline-offset-4"

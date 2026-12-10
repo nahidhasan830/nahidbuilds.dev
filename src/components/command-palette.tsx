@@ -127,14 +127,14 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-lg border border-primary/30 bg-card px-4 py-2 text-sm text-foreground shadow-lg backdrop-blur-sm transition-all hover:border-primary hover:bg-primary/10 md:flex"
+        className="flex h-9 items-center gap-2 border border-foreground px-2.5 text-sm font-semibold transition-colors duration-150 hover:bg-muted"
       >
         <span>Search</span>
         <span className="flex items-center gap-1">
-          <kbd className="rounded bg-primary/20 px-1.5 py-0.5 font-mono text-xs text-primary">
+          <kbd className="bg-foreground px-1.5 py-0.5 font-mono text-xs text-background">
             {isMac ? "⌘" : "Ctrl"}
           </kbd>
-          <kbd className="rounded bg-primary/20 px-1.5 py-0.5 font-mono text-xs text-primary">
+          <kbd className="bg-foreground px-1.5 py-0.5 font-mono text-xs text-background">
             K
           </kbd>
         </span>

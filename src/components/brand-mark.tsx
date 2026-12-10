@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 type BrandMarkProps = {
@@ -11,13 +12,18 @@ export function BrandMark({ className, onClick }: BrandMarkProps) {
     <Link
       href="/"
       className={cn(
-        "flex items-center justify-center rounded-lg bg-primary/10 font-bold text-primary transition-all duration-150 hover:bg-primary hover:text-primary-foreground",
+        "flex items-center gap-2.5 text-lg font-extrabold tracking-tight",
         className,
       )}
-      aria-label="Home"
+      aria-label={`${siteConfig.name}, home`}
       onClick={onClick}
     >
-      N
+      <span aria-hidden="true" className="flex flex-col gap-0.5 bg-ink p-0.5">
+        <span className="size-1.5 rounded-full bg-signal-red" />
+        <span className="size-1.5 rounded-full bg-signal-amber" />
+        <span className="size-1.5 rounded-full bg-signal-green" />
+      </span>
+      {siteConfig.name}
     </Link>
   );
 }

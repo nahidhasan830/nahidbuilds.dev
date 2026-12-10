@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { ActiveSectionProvider } from "@/components/active-section-context";
-import { CommandPalette } from "@/components/command-palette";
 import { ContactDialogProvider } from "@/components/contact-dialog-context";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const overpass = Overpass({
+  variable: "--font-overpass",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const overpassMono = Overpass_Mono({
+  variable: "--font-overpass-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -24,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Nahid Hasan | Full-Stack Software Engineer",
   description:
-    "Frontend-focused Full-Stack Software Engineer with 4+ years of remote experience building scalable web apps with React, TypeScript, Node.js, and AWS.",
+    "Full-Stack Software Engineer with 4+ years of remote experience building data-intensive traffic-safety analytics SaaS with React, TypeScript, Node.js, and AWS serverless.",
 };
 
 const themeScript = `
@@ -45,7 +44,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${overpass.variable} ${overpassMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -55,7 +54,6 @@ export default function RootLayout({
         <ThemeProvider>
           <ActiveSectionProvider>
             <ContactDialogProvider>
-              <CommandPalette />
               <Toaster position="bottom-right" richColors />
               <Nav />
               <div className="flex-1">{children}</div>

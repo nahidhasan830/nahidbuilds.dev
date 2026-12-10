@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/components/active-section-context";
 import { BrandMark } from "@/components/brand-mark";
+import { CommandPalette } from "@/components/command-palette";
 import { SocialLinks } from "@/components/social-links";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -61,20 +62,20 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border/50 bg-background/80 backdrop-blur-sm">
-        <nav className="container h-full flex items-center justify-between px-6 md:px-12 lg:px-24">
-          <BrandMark className="size-9 text-lg" />
+      <header className="fixed inset-x-0 top-0 z-50 h-14 border-b border-foreground bg-background">
+        <nav className="page-container flex h-full items-center justify-between">
+          <BrandMark />
 
-          <div className="hidden md:flex items-center gap-6">
-            <ul className="flex items-center gap-6">
+          <div className="hidden items-center gap-2 md:flex">
+            <ul className="flex items-center">
               {visibleNavItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className={cn(
-                      "relative text-sm font-medium transition-colors duration-150 hover:text-primary",
-                      "after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-150 hover:after:w-full",
-                      isActive(item.href) && "text-primary after:w-full",
+                      "flex h-14 items-center px-3 text-sm font-semibold transition-colors duration-150 hover:bg-muted",
+                      isActive(item.href) &&
+                        "bg-foreground text-background hover:bg-foreground",
                     )}
                   >
                     {item.label}
@@ -83,6 +84,7 @@ export function Nav() {
               ))}
             </ul>
 
+            <CommandPalette />
             <ThemeToggle className="size-9" />
           </div>
 
@@ -103,22 +105,15 @@ export function Nav() {
 
       <div
         className={cn(
-          "fixed inset-0 z-50 flex flex-col bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden",
+          "fixed inset-0 z-50 flex flex-col bg-background transition-all duration-300 md:hidden",
           isOpen
             ? "opacity-100 visible"
             : "opacity-0 invisible pointer-events-none",
         )}
         aria-hidden={!isOpen}
       >
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl" />
-        </div>
-
-        <div className="relative h-16 flex items-center justify-between px-6">
-          <BrandMark
-            className="size-9 text-lg"
-            onClick={() => setIsOpen(false)}
-          />
+        <div className="page-container flex h-14 items-center justify-between border-b border-foreground">
+          <BrandMark onClick={() => setIsOpen(false)} />
 
           <div className="flex items-center gap-1">
             <ThemeToggle />
@@ -133,8 +128,8 @@ export function Nav() {
           </div>
         </div>
 
-        <nav className="relative flex-1 flex items-center justify-center">
-          <ul className="flex flex-col items-center gap-6">
+        <nav className="page-container flex flex-1 items-center">
+          <ul className="flex flex-col items-start gap-2">
             {visibleNavItems.map((item, index) => (
               <li
                 key={item.href}
@@ -149,15 +144,12 @@ export function Nav() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "relative block px-6 py-2 text-2xl font-medium transition-colors duration-150 hover:text-primary",
-                    isActive(item.href) && "text-primary",
+                    "block px-3 py-1 text-5xl font-black tracking-tight",
+                    isActive(item.href) && "bg-foreground text-background",
                   )}
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}
-                  {isActive(item.href) && (
-                    <span className="absolute left-1/2 -translate-x-1/2 -bottom-1 w-8 h-0.5 bg-primary rounded-full" />
-                  )}
                 </Link>
               </li>
             ))}
@@ -166,7 +158,7 @@ export function Nav() {
 
         <div
           className={cn(
-            "relative pb-12 flex justify-center gap-2 transition-all duration-300",
+            "page-container flex gap-2 pb-12 transition-all duration-300",
             isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
           )}
           style={{

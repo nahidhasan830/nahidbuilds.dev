@@ -1,35 +1,77 @@
-export type ProjectStatus = "live" | "in-progress";
-
 export interface Project {
   id: string;
-  title: string;
+  name: string;
   description: string;
-  role?: string;
-  period?: string;
-  repository?: string;
+  role: string;
+  startDate: string;
+  endDate: string | null;
   highlights?: string[];
   techStack: string[];
-  status: ProjectStatus;
   githubUrl?: string;
   liveUrl?: string;
 }
 
 export const projects: Project[] = [
   {
-    id: "nahidarb-x",
-    title: "NahidArbX: Real-Time Value-Bet Detection Platform",
+    id: "order-desk",
+    name: "Order management dashboard",
     description:
-      "Real-time sports-market analytics platform for detecting value bets against Pinnacle sharp prices.",
-    role: "Personal Project / Self-Directed",
-    period: "September 2025 - Present",
-    repository: "github.com/nahidhasan830/nahidArbX",
+      "The dashboard my own e-commerce business runs on. Every cash-on-delivery order moves through phone confirmation, courier booking, and delivery tracking in one place.",
+    role: "Own business",
+    startDate: "2026-09",
+    endDate: null,
     highlights: [
-      "Designed a **4-phase processing pipeline** for fixture ingestion, event matching, market normalization, and value-bet detection against Pinnacle sharp prices.",
-      "Built the platform through an **agentic engineering workflow**, authoring system architecture and specifications while directing **Claude Code and OpenAI Codex** throughout implementation.",
-      "Architected a **2-process TypeScript system** using Next.js, PostgreSQL, Drizzle ORM, and a standalone detection engine.",
-      "Integrated **4+ betting data providers** including Pinnacle, NineWickets, Velki, and SABA, with normalized fixtures, markets, odds, event matching, and value-bet calculations.",
-      "Built an **ML training pipeline** using LightGBM, Cloud SQL, and Cloud Run Jobs for automated model retraining.",
+      "Processed **2,200+ orders** through it since Sep 2026, **1,500+ of them shipped** to customers.",
+      "Built **work queues for the whole order flow** (to confirm, ready to book, booked, cancelled), used one-handed on a phone during customer calls.",
+      "Replaced a third-party order app with **my own order system**: a Cloudflare Worker validates a 3-field form, creates the Shopify order, and reports server-side purchase events to Meta and TikTok once the order is confirmed by phone.",
+      "Integrated **courier booking and tracking** with live parcel status, cash-amount mismatch warnings, and Telegram alerts on parcel activity.",
+      "Added **role-based accounts with four roles**, a task board, PDF customer invoices, order merging, and a courier-history check on each phone number.",
     ],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Shopify",
+    ],
+  },
+  {
+    id: "storefront",
+    name: "Cash-on-delivery storefront",
+    description:
+      "Shopify storefront for the same business, with a 3-field order form in place of the multi-step checkout and a mobile performance budget (LCP under 2.5 s).",
+    role: "Own business",
+    startDate: "2026-08",
+    endDate: null,
+    techStack: ["Shopify Liquid", "JavaScript", "CSS", "Cloudflare Workers"],
+  },
+  {
+    id: "re-target",
+    name: "Re-Target",
+    description:
+      "Invite-only, multi-tenant application that imports customers from delivered courier shipments and sends personalized WhatsApp campaigns through paced background queues.",
+    role: "Own product",
+    startDate: "2026-10",
+    endDate: null,
+    techStack: [
+      "Astro",
+      "TypeScript",
+      "Cloudflare Workers",
+      "D1",
+      "Drizzle ORM",
+      "R2",
+    ],
+    githubUrl: "https://github.com/nahidhasan830/Re-Target",
+  },
+  {
+    id: "nahidarb-x",
+    name: "NahidArbX",
+    description:
+      "Real-time analytics platform with a 4-stage pipeline that ingests, matches, and normalizes live odds data from 4+ external providers, plus automated ML retraining.",
+    role: "Personal project",
+    startDate: "2025-09",
+    endDate: "2026-09",
     techStack: [
       "Next.js",
       "TypeScript",
@@ -38,7 +80,6 @@ export const projects: Project[] = [
       "LightGBM",
       "Cloud Run Jobs",
     ],
-    status: "in-progress",
     githubUrl: "https://github.com/nahidhasan830/nahidArbX",
   },
 ];

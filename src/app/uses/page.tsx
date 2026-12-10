@@ -19,7 +19,7 @@ export default function UsesPage() {
             title="What I use"
             description={
               <p>
-                My daily tools and setup - inspired by{" "}
+                My daily tools and setup, inspired by{" "}
                 <ExternalLink
                   href="https://uses.tech"
                   className="text-primary underline underline-offset-4"

@@ -23,8 +23,8 @@ export function Section({
   }, [id, registerSection, unregisterSection]);
 
   return (
-    <section id={id} className={cn("scroll-mt-20 py-16 md:py-20", className)}>
-      <div className="container px-6 md:px-12 lg:px-24">{children}</div>
+    <section id={id} className={cn("scroll-mt-14 py-16 md:py-24", className)}>
+      <div className="page-container">{children}</div>
     </section>
   );
 }
