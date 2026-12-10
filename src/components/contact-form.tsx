@@ -93,7 +93,11 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         />
       </div>
 
-      <Button type="submit" className="w-full gap-2" disabled={isPending}>
+      <Button
+        type="submit"
+        className="h-11 w-full gap-2 text-base"
+        disabled={isPending}
+      >
         {isPending ? (
           <>
             <Loader2 className="size-4 animate-spin" />

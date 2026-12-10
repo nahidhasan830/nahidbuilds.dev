@@ -54,7 +54,13 @@ export default function RootLayout({
         <ThemeProvider>
           <ActiveSectionProvider>
             <ContactDialogProvider>
-              <Toaster position="bottom-right" richColors />
+              <Toaster
+                position="bottom-right"
+                richColors
+                toastOptions={{
+                  classNames: { toast: "rounded-sm! shadow-none!" },
+                }}
+              />
               <Nav />
               <div className="flex-1">{children}</div>
               <Footer />

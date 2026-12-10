@@ -25,6 +25,7 @@ export const projects: Project[] = [
       "Built **work queues for the whole order flow** (to confirm, ready to book, booked, cancelled), used one-handed on a phone during customer calls.",
       "Replaced a third-party order app with **my own order system**: a Cloudflare Worker validates a 3-field form, creates the Shopify order, and reports server-side purchase events to Meta and TikTok once the order is confirmed by phone.",
       "Integrated **courier booking and tracking** with live parcel status, cash-amount mismatch warnings, and Telegram alerts on parcel activity.",
+      "Built an **in-app AI assistant** that reads and edits orders through the dashboard's own routes; confirming, booking, cancelling, and deleting always wait for a person's press.",
       "Added **role-based accounts with four roles**, a task board, PDF customer invoices, order merging, and a courier-history check on each phone number.",
     ],
     techStack: [
