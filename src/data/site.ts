@@ -27,6 +27,7 @@ export type NavItem = {
   icon: "home" | "folder" | "user" | "file" | "mail" | "message";
   keywords?: string[];
   showInNav?: boolean;
+  live?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -48,6 +49,7 @@ export const navItems: NavItem[] = [
     href: "/#services",
     icon: "message",
     keywords: ["talkswarm", "chat", "agents", "ai", "pricing", "hire"],
+    live: true,
   },
   {
     label: "Projects",

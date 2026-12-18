@@ -28,6 +28,15 @@ function useIsActive() {
   };
 }
 
+function LiveLamp({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("signal-plan-lamp size-2 bg-signal-green", className)}
+    />
+  );
+}
+
 export function Nav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -73,11 +82,12 @@ export function Nav() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex h-14 items-center px-3 text-sm font-semibold transition-colors duration-150 hover:bg-muted",
+                      "flex h-14 items-center gap-2 px-3 text-sm font-semibold transition-colors duration-150 hover:bg-muted",
                       isActive(item.href) &&
                         "bg-foreground text-background hover:bg-foreground",
                     )}
                   >
+                    {item.live && <LiveLamp />}
                     {item.label}
                   </Link>
                 </li>
@@ -144,11 +154,12 @@ export function Nav() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "block px-3 py-1 text-5xl font-black tracking-tight",
+                    "flex items-center gap-4 px-3 py-1 text-5xl font-black tracking-tight",
                     isActive(item.href) && "bg-foreground text-background",
                   )}
                   onClick={() => setIsOpen(false)}
                 >
+                  {item.live && <LiveLamp className="size-3" />}
                   {item.label}
                 </Link>
               </li>
