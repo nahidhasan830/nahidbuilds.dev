@@ -9,9 +9,17 @@ export const nowSections: InfoSection[] = [
           <>
             Software for my own e-commerce business: an{" "}
             <strong className="text-foreground">
-              order management dashboard
-            </strong>
-            , the storefront, and Re-Target, a customer outreach platform.
+              AI-native commerce system
+            </strong>{" "}
+            and Re-Target, a customer outreach platform.
+          </>
+        ),
+      },
+      {
+        content: (
+          <>
+            <strong className="text-foreground">Talkswarm</strong>, a service I
+            run: AI chat agents that answer a business's customer enquiries.
           </>
         ),
       },

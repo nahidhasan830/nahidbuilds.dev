@@ -2,6 +2,7 @@ import { addMonths, eachYearOfInterval, format, startOfYear } from "date-fns";
 import type { CSSProperties } from "react";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
+import { services } from "@/data/services";
 import {
   endOfPhase,
   formatDuration,
@@ -22,6 +23,12 @@ const phases: Phase[] = [
     name: experience.company,
     startMonth: experience.startDate,
     endMonth: experience.endDate,
+  })),
+  ...services.map((service) => ({
+    id: service.id,
+    name: service.name,
+    startMonth: service.startDate,
+    endMonth: service.endDate,
   })),
   ...projects.map((project) => ({
     id: project.id,

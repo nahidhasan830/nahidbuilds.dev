@@ -99,8 +99,8 @@ export function Projects() {
         Projects
       </h2>
       <p className="mt-3 max-w-[60ch] text-lg">
-        The system my own e-commerce business runs on every day, and three
-        smaller builds.
+        The AI-native system my own e-commerce business runs on every day, and
+        two smaller builds.
       </p>
 
       <ul className="mt-10 space-y-10">

@@ -20,6 +20,7 @@ export function formatDuration(startMonth: string, endMonth: string | null) {
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
 
+  if (totalMonths < 1) return "<1 mo";
   if (years === 0) return `${months} mo`;
   if (months === 0) return `${years} yr`;
   return `${years} yr ${months} mo`;

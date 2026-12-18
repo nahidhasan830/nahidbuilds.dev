@@ -1,38 +1,15 @@
 import { FileDown } from "lucide-react";
+import Link from "next/link";
 import { SignalPlan } from "@/components/blocks/signal-plan";
 import { ContactButton } from "@/components/contact-button";
+import { ParameterTable } from "@/components/parameter-table";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
+import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
 const [firstName, lastName] = siteConfig.name.split(" ");
-
-function Results({ className }: { className?: string }) {
-  return (
-    <div className={className}>
-      <h2 className="border-b border-foreground pb-2 font-bold">
-        Measured results
-      </h2>
-      <dl>
-        {siteConfig.results.map((result) => (
-          <div
-            key={result.label}
-            className="flex items-baseline gap-2 border-b border-border py-2.5"
-          >
-            <dt className="text-sm text-muted-foreground">{result.label}</dt>
-            <span
-              aria-hidden="true"
-              className="flex-1 border-b border-dotted border-foreground/40"
-            />
-            <dd className="readout font-semibold whitespace-nowrap">
-              {result.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
+const [service] = services;
 
 export function Hero() {
   return (
@@ -49,6 +26,16 @@ export function Hero() {
           <p className="mt-3 max-w-[60ch] leading-relaxed text-muted-foreground">
             {siteConfig.summary}
           </p>
+          <p className="mt-3 max-w-[60ch] leading-relaxed">
+            Alongside the job, I run{" "}
+            <Link
+              href={service.href}
+              className="font-semibold underline underline-offset-4"
+            >
+              {service.name}
+            </Link>
+            : AI chat agents that answer a business's customer enquiries.
+          </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button size="lg" className="h-11 px-5 text-base" asChild>
@@ -62,13 +49,20 @@ export function Hero() {
           </div>
         </div>
 
-        <Results className="mt-5 hidden self-end md:block lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+        <ParameterTable
+          heading="Measured results"
+          parameters={siteConfig.results}
+          className="mt-5 hidden self-end md:block lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        />
       </section>
 
       <SignalPlan />
 
       <div className="page-container py-8 md:hidden">
-        <Results />
+        <ParameterTable
+          heading="Measured results"
+          parameters={siteConfig.results}
+        />
       </div>
     </div>
   );
