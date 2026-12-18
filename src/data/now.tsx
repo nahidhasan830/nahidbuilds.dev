@@ -19,7 +19,7 @@ export const nowSections: InfoSection[] = [
         content: (
           <>
             <strong className="text-foreground">Talkswarm</strong>, a service I
-            run: AI chat agents that answer a business's customer enquiries.
+            run: no customer enquiry waits until morning.
           </>
         ),
       },

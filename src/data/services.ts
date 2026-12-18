@@ -15,7 +15,7 @@ export const services: Service[] = [
     audience:
       "For businesses that get customer enquiries by chat. Built first for real estate agencies.",
     summary:
-      "AI chat agents that answer a business's customer enquiries in about 15 seconds, at any hour, then hand the conversation to its team. I set each one up and run it.",
+      "Every enquiry answered in about 15 seconds, even at 2\u00a0a.m., then handed to your team as a meeting to close. You try it on your own business before you pay, and I run it.",
     href: "/services/talkswarm",
     startDate: "2026-12",
     endDate: null,

@@ -10,9 +10,9 @@ import { type Plan, type StepPhase, talkswarm } from "@/data/talkswarm";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Talkswarm | AI chat agents by Nahid Hasan",
+  title: "Talkswarm | No enquiry waits until morning",
   description:
-    "AI chat agents that answer your customer enquiries in about 15 seconds, day and night, then hand them to your team. Set up and run by Nahid Hasan. Plans from $290 a month.",
+    "Every customer enquiry answered in about 15 seconds, even at 2 a.m., then handed to your team as a meeting to close. Try it on your own business before you pay. Set up and run by Nahid Hasan. Plans from $290 a month.",
 };
 
 const railColor: Record<StepPhase, string> = {

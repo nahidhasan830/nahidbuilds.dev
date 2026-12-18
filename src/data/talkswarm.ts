@@ -29,9 +29,9 @@ export interface Plan {
 export const talkswarm = {
   name: "Talkswarm",
   promise:
-    "Every customer enquiry answered in about 15 seconds, day and night.",
+    "Every enquiry answered in 15 seconds, even at 2\u00a0a.m. Your team wakes up to meetings, not missed leads.",
   intro:
-    "Talkswarm is an AI chat agent that replies to your customers when they write, asks what your team would ask first, and hands over the ones who are ready to talk. I set it up on your business and run it for you.",
+    "A buyer who writes at 2\u00a0a.m. has likely written to your competitors too. Talkswarm makes sure you answer first: in your tone, from your own listings and prices. It asks what your team would ask first and hands over the ones ready to talk. I build it on your business, you try it before you pay, and I run it for you.",
 
   plan: [
     { label: "First reply", value: "~15 s" },
@@ -125,7 +125,7 @@ export const talkswarm = {
   ] satisfies Step[],
 
   included: [
-    "**An agent built on your own business**: your listings or services, your prices, your tone, your opening hours.",
+    "**Built on your own business**: your listings or services, your prices, your tone, your opening hours.",
     "**Set up and run by me.** There is no software for your team to learn.",
     "**A report of what it handled**: the conversations it answered and the ones it passed to your team.",
     "**It never claims to be human.** If a customer sincerely asks, it says so in one line and offers a colleague.",

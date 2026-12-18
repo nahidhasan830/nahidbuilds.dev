@@ -34,7 +34,9 @@ export function Hero() {
             >
               {service.name}
             </Link>
-            : AI chat agents that answer a business's customer enquiries.
+            : I build a working assistant on your business before you pay a
+            cent. It answers every enquiry in seconds, even at 2&nbsp;a.m., and
+            sets up the meeting so your team can close the deal.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
