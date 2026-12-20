@@ -284,6 +284,14 @@ function Downloads() {
             </ul>
           </div>
         </div>
+        <div className="mt-12 grid gap-x-8 md:grid-cols-[13rem_1fr]">
+          <h3 className="text-2xl font-extrabold tracking-tight">
+            Xiaomi phone?
+          </h3>
+          <p className="mt-4 max-w-[70ch] leading-relaxed md:mt-0">
+            <FormattedText text={verba.xiaomi} />
+          </p>
+        </div>
       </div>
     </section>
   );

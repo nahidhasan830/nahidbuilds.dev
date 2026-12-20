@@ -169,6 +169,9 @@ export const verba = {
     "**Android**: allow installs from your browser when asked, then tap **Install anyway** on the Play Protect warning. If it says \u201cApp not installed\u201d, pause Play Protect, install, and turn it back on.",
   ],
 
+  xiaomi:
+    "Xiaomi, Redmi and POCO phones close Verba when you clear it from recent apps, and they don't let it start again on their own, so the floating mic stops. Turn on Verba in Settings, Apps, Manage apps, **Background autostart** once and it keeps running. Verba also shows you the way if it happens.",
+
   built: [
     "**Native on every platform**: Swift and SwiftUI on Mac and iPhone, Kotlin and Compose on Android, C# and WPF on Windows. No cross-platform framework.",
     "**Under 3 MB** to download on Mac and Android.",
