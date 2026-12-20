@@ -5,11 +5,11 @@ import { ContactButton } from "@/components/contact-button";
 import { ParameterTable } from "@/components/parameter-table";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
-import { services } from "@/data/services";
+import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 
 const [firstName, lastName] = siteConfig.name.split(" ");
-const [service] = services;
+const [product] = products;
 
 export function Hero() {
   return (
@@ -27,16 +27,16 @@ export function Hero() {
             {siteConfig.summary}
           </p>
           <p className="mt-3 max-w-[60ch] leading-relaxed">
-            Alongside the job, I run{" "}
+            Alongside the job, I build{" "}
             <Link
-              href={service.href}
+              href={product.href}
               className="font-semibold underline underline-offset-4"
             >
-              {service.name}
+              {product.name}
             </Link>
-            : I build a working assistant on your business before you pay a
-            cent. It answers every enquiry in seconds, even at 2&nbsp;a.m., and
-            sets up the meeting so your team can close the deal.
+            : free voice dictation for Mac, Windows and Android. Hold a key,
+            speak, let go, and your words land wherever you are typing about a
+            second later.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -18,8 +18,8 @@ export const nowSections: InfoSection[] = [
       {
         content: (
           <>
-            <strong className="text-foreground">Talkswarm</strong>, a service I
-            run: no customer enquiry waits until morning.
+            <strong className="text-foreground">Verba</strong>, a free voice
+            dictation app for Mac, Windows and Android.
           </>
         ),
       },

@@ -23,7 +23,7 @@ const overpassMono = Overpass_Mono({
 export const metadata: Metadata = {
   title: "Nahid Hasan | Full-Stack Software Engineer",
   description:
-    "Full-Stack Software Engineer with 4+ years of remote experience building data-intensive traffic-safety analytics SaaS with React, TypeScript, Node.js, and AWS serverless. Also runs Talkswarm: every customer enquiry answered in seconds, day and night.",
+    "Full-Stack Software Engineer with 4+ years of remote experience building data-intensive traffic-safety analytics SaaS with React, TypeScript, Node.js, and AWS serverless. Also builds Verba, a free voice dictation app for Mac, Windows and Android.",
 };
 
 const themeScript = `

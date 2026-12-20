@@ -5,7 +5,7 @@ import {
   FolderKanban,
   Home,
   Mail,
-  MessagesSquare,
+  Mic,
   Moon,
   Sun,
   User,
@@ -33,7 +33,7 @@ const iconMap = {
   user: User,
   file: FileText,
   mail: Mail,
-  message: MessagesSquare,
+  mic: Mic,
 } as const;
 
 type CommandAction = {

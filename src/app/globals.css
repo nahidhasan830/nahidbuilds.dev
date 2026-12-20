@@ -174,7 +174,7 @@
   .signal-plan-cursor {
     left: calc(var(--sweep) * var(--now) * 100%);
   }
-  .chat-sweep {
+  .sample-sweep {
     animation: sweep 1.8s var(--ease-out-expo) 0.15s backwards;
     clip-path: inset(0 0 calc((1 - var(--sweep)) * 100%) 0);
   }

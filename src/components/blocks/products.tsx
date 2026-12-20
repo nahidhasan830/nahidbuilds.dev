@@ -2,28 +2,28 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
-import { type Service, services } from "@/data/services";
+import { type Product, products } from "@/data/products";
 import { formatDuration, formatRange } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
-function ServicePhase({ service }: { service: Service }) {
-  const isActive = service.endDate === null;
+function ProductPhase({ product }: { product: Product }) {
+  const isActive = product.endDate === null;
 
   return (
     <li
-      id={service.id}
+      id={product.id}
       className="group grid scroll-mt-14 gap-x-8 border-t border-foreground pt-8 md:grid-cols-[13rem_1fr]"
     >
       <h3 className="text-2xl font-extrabold tracking-tight decoration-4 underline-offset-8 group-target:underline md:col-start-2 md:text-3xl">
-        {service.name}
+        {product.name}
       </h3>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-3 text-sm md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:block md:text-right">
         <p className="readout font-semibold">
-          {formatRange(service.startDate, service.endDate)}
+          {formatRange(product.startDate, product.endDate)}
         </p>
         <p className="readout text-muted-foreground">
-          {formatDuration(service.startDate, service.endDate)}
+          {formatDuration(product.startDate, product.endDate)}
         </p>
         <p className="flex items-center gap-2 md:mt-2 md:justify-end">
           <span
@@ -38,14 +38,14 @@ function ServicePhase({ service }: { service: Service }) {
       </div>
 
       <div className="mt-3 md:col-start-2 md:mt-2">
-        <p className="max-w-[65ch] leading-relaxed">{service.summary}</p>
+        <p className="max-w-[65ch] leading-relaxed">{product.summary}</p>
         <p className="mt-2 max-w-[65ch] text-sm text-muted-foreground">
-          {service.audience}
+          {product.audience}
         </p>
 
         <Button size="lg" className="mt-6 h-11 px-5 text-base" asChild>
-          <Link href={service.href}>
-            How it works and the price
+          <Link href={product.href}>
+            How it works and the downloads
             <ArrowRight data-icon="inline-end" />
           </Link>
         </Button>
@@ -54,19 +54,19 @@ function ServicePhase({ service }: { service: Service }) {
   );
 }
 
-export function Services() {
+export function Products() {
   return (
-    <Section id="services" className="border-t border-foreground">
+    <Section id="products" className="border-t border-foreground">
       <h2 className="text-4xl font-black tracking-tight md:text-5xl">
-        Services
+        Products
       </h2>
       <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">
-        Alongside the job, I run one service for businesses.
+        Alongside the job, I build one product, free for everyone.
       </p>
 
       <ul className="mt-10">
-        {services.map((service) => (
-          <ServicePhase key={service.id} service={service} />
+        {products.map((product) => (
+          <ProductPhase key={product.id} product={product} />
         ))}
       </ul>
     </Section>
