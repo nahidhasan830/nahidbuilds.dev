@@ -7,9 +7,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Experience />
-      <Products />
       <Projects />
+      <Products />
+      <Experience />
     </main>
   );
 }

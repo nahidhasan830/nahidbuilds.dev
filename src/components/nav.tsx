@@ -1,16 +1,16 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/components/active-section-context";
 import { BrandMark } from "@/components/brand-mark";
 import { CommandPalette } from "@/components/command-palette";
-import { SocialLinks } from "@/components/social-links";
+import { useContactDialog } from "@/components/contact-dialog-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { visibleNavItems } from "@/data/site";
+import { siteConfig, visibleNavItems } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 function useIsActive() {
@@ -28,20 +28,12 @@ function useIsActive() {
   };
 }
 
-function LiveLamp({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn("signal-plan-lamp size-2 bg-signal-green", className)}
-    />
-  );
-}
-
 export function Nav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const previousPathname = useRef(pathname);
   const isActive = useIsActive();
+  const { openContactDialog } = useContactDialog();
 
   useEffect(() => {
     if (previousPathname.current !== pathname) {
@@ -71,34 +63,35 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-14 border-b border-foreground bg-background">
+      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b bg-background">
         <nav className="page-container flex h-full items-center justify-between">
           <BrandMark />
 
-          <div className="hidden items-center gap-2 md:flex">
-            <ul className="flex items-center">
-              {visibleNavItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "flex h-14 items-center gap-2 px-3 text-sm font-semibold transition-colors duration-150 hover:bg-muted",
-                      isActive(item.href) &&
-                        "bg-foreground text-background hover:bg-foreground",
-                    )}
-                  >
-                    {item.live && <LiveLamp />}
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {visibleNavItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 hover:bg-muted",
+                    isActive(item.href) && "bg-muted",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
+          <div className="hidden items-center gap-1 lg:flex">
             <CommandPalette />
-            <ThemeToggle className="size-9" />
+            <ThemeToggle />
+            <Button className="ml-2 h-10 px-4" onClick={openContactDialog}>
+              Send a message
+            </Button>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="-mr-2 flex items-center lg:hidden">
             <ThemeToggle />
             <Button
               variant="ghost"
@@ -106,79 +99,56 @@ export function Nav() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
-              {isOpen ? <X /> : <Menu />}
+              {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </Button>
           </div>
         </nav>
       </header>
 
       <div
+        id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-50 flex flex-col bg-background transition-all duration-300 md:hidden",
-          isOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible pointer-events-none",
+          "fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto bg-background transition-[opacity,visibility] duration-200 lg:hidden",
+          isOpen ? "visible opacity-100" : "invisible opacity-0",
         )}
-        aria-hidden={!isOpen}
       >
-        <div className="page-container flex h-14 items-center justify-between border-b border-foreground">
-          <BrandMark onClick={() => setIsOpen(false)} />
-
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close menu"
-            >
-              <X />
-            </Button>
-          </div>
-        </div>
-
-        <nav className="page-container flex flex-1 items-center">
-          <ul className="flex flex-col items-start gap-2">
-            {visibleNavItems.map((item, index) => (
-              <li
-                key={item.href}
-                className={cn(
-                  "transition-all duration-300",
-                  isOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-4",
-                )}
-                style={{ transitionDelay: isOpen ? `${index * 50}ms` : "0ms" }}
-              >
+        <nav aria-label="Mobile" className="page-container flex-1 py-4">
+          <ul>
+            {visibleNavItems.map((item) => (
+              <li key={item.href} className="border-b">
                 <Link
                   href={item.href}
-                  className={cn(
-                    "flex items-center gap-4 px-3 py-1 text-5xl font-black tracking-tight",
-                    isActive(item.href) && "bg-foreground text-background",
-                  )}
+                  className="flex min-h-16 items-center justify-between font-heading text-3xl font-bold tracking-tight"
                   onClick={() => setIsOpen(false)}
                 >
-                  {item.live && <LiveLamp className="size-3" />}
                   {item.label}
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-5 text-muted-foreground"
+                  />
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div
-          className={cn(
-            "page-container flex gap-2 pb-12 transition-all duration-300",
-            isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-          )}
-          style={{
-            transitionDelay: isOpen
-              ? `${visibleNavItems.length * 50 + 50}ms`
-              : "0ms",
-          }}
-        >
-          <SocialLinks iconSize="size-5" onAction={() => setIsOpen(false)} />
+        <div className="page-container grid gap-3 pt-4 pb-8">
+          <Button
+            size="lg"
+            onClick={() => {
+              setIsOpen(false);
+              openContactDialog();
+            }}
+          >
+            Send a message
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <a href={siteConfig.resumeUrl} download>
+              Download resume
+            </a>
+          </Button>
         </div>
       </div>
     </>

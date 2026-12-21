@@ -1,71 +1,48 @@
 import { FileDown } from "lucide-react";
 import Link from "next/link";
-import { SignalPlan } from "@/components/blocks/signal-plan";
 import { ContactButton } from "@/components/contact-button";
-import { ParameterTable } from "@/components/parameter-table";
+import { AgentDemo } from "@/components/demos/agent-demo";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
-import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
-
-const [firstName, lastName] = siteConfig.name.split(" ");
-const [product] = products;
 
 export function Hero() {
   return (
-    <div className="pt-14">
-      <section className="page-container grid gap-x-12 py-8 md:grid-cols-[1fr_19rem] md:py-10 lg:grid-cols-[1fr_22rem] lg:gap-x-16 lg:py-12">
-        <h1 className="text-[clamp(4rem,18vw,6rem)] leading-[0.9] font-black tracking-[-0.03em] md:col-span-2 lg:col-span-1">
-          <span className="block md:inline">{firstName}</span> {lastName}
-        </h1>
+    <section className="on-field pt-16">
+      <div className="page-container grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-20">
+        <div>
+          <h1 className="page-title">{siteConfig.headline}</h1>
 
-        <div className="mt-5">
-          <p className="text-xl font-semibold md:text-2xl">
-            {siteConfig.title}
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">
+            I'm <strong>{siteConfig.name}</strong>, a full-stack software
+            engineer. {siteConfig.summary}
           </p>
-          <p className="mt-3 max-w-[60ch] leading-relaxed text-muted-foreground">
-            {siteConfig.summary}
-          </p>
-          <p className="mt-3 max-w-[60ch] leading-relaxed">
-            Alongside the job, I build{" "}
+          <p className="mt-4 max-w-[52ch] leading-relaxed">
+            Alongside the job, I run my own e-commerce business on a system I
+            built, and I make{" "}
             <Link
-              href={product.href}
-              className="font-semibold underline underline-offset-4"
+              href="/verba"
+              className="font-semibold underline decoration-2"
             >
-              {product.name}
+              Verba
             </Link>
-            : free voice dictation for Mac, Windows and Android. Hold a key,
-            speak, let go, and your words land wherever you are typing about a
-            second later.
+            , a free voice dictation app.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button size="lg" className="h-11 px-5 text-base" asChild>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ContactButton />
+            <Button size="lg" variant="outline" asChild>
               <a href={siteConfig.resumeUrl} download>
                 <FileDown data-icon="inline-start" />
                 Resume
               </a>
             </Button>
-            <ContactButton variant="outline" />
             <SocialLinks />
           </div>
         </div>
 
-        <ParameterTable
-          heading="Measured results"
-          parameters={siteConfig.results}
-          className="mt-5 hidden self-end md:block lg:col-start-2 lg:row-span-2 lg:row-start-1"
-        />
-      </section>
-
-      <SignalPlan />
-
-      <div className="page-container py-8 md:hidden">
-        <ParameterTable
-          heading="Measured results"
-          parameters={siteConfig.results}
-        />
+        <AgentDemo />
       </div>
-    </div>
+    </section>
   );
 }

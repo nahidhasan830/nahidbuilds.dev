@@ -4,24 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@property --sweep {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-
-@keyframes sweep {
-  from {
-    --sweep: 0;
-  }
-}
-
-@keyframes lamp-tick {
-  50% {
-    opacity: 0.25;
-  }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,86 +23,115 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sheet: var(--sheet);
-  --color-ink: var(--ink);
-  --color-signal-green: var(--signal-green);
-  --color-signal-amber: var(--signal-amber);
-  --color-signal-red: var(--signal-red);
-  --font-sans: var(--font-overpass);
-  --font-mono: var(--font-overpass-mono);
-  --font-heading: var(--font-overpass);
+  --color-field: var(--field);
+  --color-deep: var(--deep);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-done: var(--done);
+  --font-sans: var(--font-funnel-sans);
+  --font-heading: var(--font-funnel-display);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-  --radius-2xl: var(--radius);
-  --radius-3xl: var(--radius);
-  --radius-4xl: var(--radius);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2.25rem;
 }
 
 :root {
-  --sheet: oklch(0.972 0.004 155);
-  --ink: oklch(0.2 0.012 220);
-  --signal-green: oklch(0.5 0.14 155);
-  --signal-amber: oklch(0.8 0.165 80);
-  --signal-red: oklch(0.58 0.21 27);
+  --field: oklch(0.75 0.175 54);
+  --deep: oklch(0.24 0.065 335);
+  --paper: oklch(0.99 0.003 335);
+  --radius: 0.75rem;
+}
 
-  --background: var(--sheet);
-  --foreground: var(--ink);
+:root,
+.on-paper {
+  --background: var(--paper);
+  --foreground: var(--deep);
 
-  --card: oklch(0.99 0.002 155);
-  --card-foreground: var(--ink);
+  --panel: oklch(0.95 0.017 330);
+  --done: oklch(0.5 0.13 155);
 
-  --popover: oklch(0.99 0.002 155);
-  --popover-foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--deep);
 
-  --primary: var(--ink);
-  --primary-foreground: var(--sheet);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--deep);
 
-  --secondary: oklch(0.93 0.006 155);
-  --secondary-foreground: var(--ink);
+  --primary: var(--deep);
+  --primary-foreground: var(--paper);
 
-  --muted: oklch(0.93 0.006 155);
-  --muted-foreground: oklch(0.42 0.012 220);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--deep);
 
-  --accent: oklch(0.93 0.006 155);
-  --accent-foreground: var(--ink);
+  --muted: var(--panel);
+  --muted-foreground: oklch(0.46 0.045 335);
 
-  --destructive: var(--signal-red);
+  --accent: var(--panel);
+  --accent-foreground: var(--deep);
 
-  --border: oklch(0.2 0.012 220 / 20%);
-  --input: oklch(0.2 0.012 220 / 45%);
-  --ring: var(--ink);
+  --destructive: oklch(0.54 0.21 20);
 
-  --radius: 0.125rem;
+  --border: oklch(0.24 0.065 335 / 15%);
+  --input: oklch(0.24 0.065 335 / 45%);
+  --ring: var(--deep);
 }
 
 .dark {
-  --background: oklch(0.17 0.012 220);
-  --foreground: var(--sheet);
+  --background: oklch(0.18 0.035 335);
+  --foreground: oklch(0.96 0.008 335);
 
-  --card: oklch(0.22 0.012 220);
-  --card-foreground: var(--sheet);
+  --panel: oklch(0.245 0.042 335);
+  --done: oklch(0.78 0.15 155);
 
-  --popover: oklch(0.22 0.012 220);
-  --popover-foreground: var(--sheet);
+  --card: oklch(0.245 0.042 335);
+  --card-foreground: var(--foreground);
 
-  --primary: var(--sheet);
-  --primary-foreground: var(--ink);
+  --popover: oklch(0.245 0.042 335);
+  --popover-foreground: var(--foreground);
 
-  --secondary: oklch(0.26 0.012 220);
-  --secondary-foreground: var(--sheet);
+  --primary: var(--field);
+  --primary-foreground: var(--deep);
 
-  --muted: oklch(0.26 0.012 220);
-  --muted-foreground: oklch(0.78 0.008 155);
+  --secondary: oklch(0.31 0.05 335);
+  --secondary-foreground: var(--foreground);
 
-  --accent: oklch(0.26 0.012 220);
-  --accent-foreground: var(--sheet);
+  --muted: oklch(0.31 0.05 335);
+  --muted-foreground: oklch(0.79 0.025 335);
 
-  --border: oklch(0.972 0.004 155 / 22%);
-  --input: oklch(0.972 0.004 155 / 45%);
-  --ring: var(--sheet);
+  --accent: oklch(0.31 0.05 335);
+  --accent-foreground: var(--foreground);
+
+  --destructive: oklch(0.72 0.17 20);
+
+  --border: oklch(0.96 0.008 335 / 16%);
+  --input: oklch(0.96 0.008 335 / 40%);
+  --ring: var(--field);
+}
+
+.on-field {
+  --foreground: var(--deep);
+  --primary: var(--deep);
+  --primary-foreground: var(--paper);
+  --muted: oklch(0.24 0.065 335 / 10%);
+  --muted-foreground: oklch(0.31 0.075 335);
+  --border: oklch(0.24 0.065 335 / 28%);
+  --input: oklch(0.24 0.065 335 / 55%);
+  --ring: var(--deep);
+}
+
+.on-deep {
+  --foreground: var(--paper);
+  --primary: var(--field);
+  --primary-foreground: var(--deep);
+  --muted: oklch(0.99 0.003 335 / 12%);
+  --muted-foreground: oklch(0.84 0.03 335);
+  --border: oklch(0.99 0.003 335 / 22%);
+  --input: oklch(0.99 0.003 335 / 45%);
+  --ring: var(--field);
 }
 
 @layer base {
@@ -135,11 +146,11 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    caret-color: var(--signal-green);
+    caret-color: var(--field);
   }
   ::selection {
-    background-color: var(--signal-amber);
-    color: var(--ink);
+    background-color: var(--deep);
+    color: var(--field);
   }
   :focus-visible {
     outline-width: 2px;
@@ -149,7 +160,11 @@
   h1,
   h2,
   h3 {
+    @apply font-heading;
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   a {
     text-underline-offset: 0.2em;
@@ -160,33 +175,50 @@
   .page-container {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
   }
+  .on-field {
+    @apply bg-field text-foreground;
+  }
+  .on-deep {
+    @apply bg-deep text-foreground;
+  }
+  .on-paper {
+    @apply bg-card text-foreground;
+  }
+  .page-title {
+    @apply text-[clamp(2.75rem,1.75rem+4.6vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.035em];
+  }
+  .section-title {
+    @apply text-[clamp(2.25rem,1.6rem+2.8vw,3.75rem)] leading-none font-bold tracking-[-0.03em];
+  }
+  .courier {
+    offset-path: path(
+      "M 40 172 H 160 Q 176 172 176 156 V 96 Q 176 80 192 80 H 330"
+    );
+    offset-distance: 62%;
+    animation: deliver 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .voice-bar {
+    animation: voice 700ms ease-in-out infinite alternate;
+  }
+}
 
-  .readout {
-    @apply font-mono tabular-nums;
+@keyframes deliver {
+  0%,
+  8% {
+    offset-distance: 0%;
   }
+  85%,
+  100% {
+    offset-distance: 100%;
+  }
+}
 
-  .signal-plan {
-    animation: sweep 1.8s var(--ease-out-expo) 0.15s backwards;
+@keyframes voice {
+  from {
+    transform: scaleY(0.2);
   }
-  .signal-plan-track {
-    clip-path: inset(0 calc((1 - var(--sweep) * var(--now)) * 100%) 0 0);
-  }
-  .signal-plan-cursor {
-    left: calc(var(--sweep) * var(--now) * 100%);
-  }
-  .sample-sweep {
-    animation: sweep 1.8s var(--ease-out-expo) 0.15s backwards;
-    clip-path: inset(0 0 calc((1 - var(--sweep)) * 100%) 0);
-  }
-  .signal-plan-lamp {
-    animation: lamp-tick 1s steps(1, end) infinite;
-  }
-  .signal-plan-phase {
-    transition: opacity 180ms var(--ease-out-expo);
-  }
-  .signal-plan:has(.signal-plan-run:is(:hover, :focus-visible))
-    .signal-plan-phase:not(:has(.signal-plan-run:is(:hover, :focus-visible))) {
-    opacity: 0.3;
+  to {
+    transform: scaleY(1);
   }
 }
 

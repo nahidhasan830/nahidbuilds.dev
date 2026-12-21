@@ -12,17 +12,22 @@ export function BrandMark({ className, onClick }: BrandMarkProps) {
     <Link
       href="/"
       className={cn(
-        "flex items-center gap-2.5 text-lg font-extrabold tracking-tight",
+        "flex min-h-11 items-center gap-2.5 font-heading text-lg font-bold tracking-tight",
         className,
       )}
       aria-label={`${siteConfig.name}, home`}
       onClick={onClick}
     >
-      <span aria-hidden="true" className="flex flex-col gap-0.5 bg-ink p-0.5">
-        <span className="size-1.5 rounded-full bg-signal-red" />
-        <span className="size-1.5 rounded-full bg-signal-amber" />
-        <span className="size-1.5 rounded-full bg-signal-green" />
-      </span>
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8">
+        <rect width="32" height="32" rx="9" className="fill-field" />
+        <path
+          d="M10 23V9l12 14V9"
+          className="fill-none stroke-deep"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
       {siteConfig.name}
     </Link>
   );

@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Nahid Hasan",
   title: "Full-Stack Software Engineer",
+  headline: "I build software that real work runs on.",
   summary:
     "4+ years of remote experience building data-intensive traffic-safety analytics SaaS with React, TypeScript, Node.js, and AWS serverless, serving ~2,000 government and private-sector sites.",
 
@@ -27,7 +28,6 @@ export type NavItem = {
   icon: "home" | "folder" | "user" | "file" | "mail" | "mic";
   keywords?: string[];
   showInNav?: boolean;
-  live?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -39,23 +39,22 @@ export const navItems: NavItem[] = [
     showInNav: false,
   },
   {
-    label: "Experience",
-    href: "/#experience",
-    icon: "user",
-    keywords: ["work", "career", "jobs", "history", "timeline"],
+    label: "Projects",
+    href: "/#projects",
+    icon: "folder",
+    keywords: ["work", "portfolio", "code"],
   },
   {
     label: "Products",
     href: "/#products",
     icon: "mic",
     keywords: ["verba", "dictation", "voice", "speech", "download", "free"],
-    live: true,
   },
   {
-    label: "Projects",
-    href: "/#projects",
-    icon: "folder",
-    keywords: ["work", "portfolio", "code"],
+    label: "Experience",
+    href: "/#experience",
+    icon: "user",
+    keywords: ["work", "career", "jobs", "history", "timeline"],
   },
   {
     label: "Now",

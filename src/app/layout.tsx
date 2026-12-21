@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { ActiveSectionProvider } from "@/components/active-section-context";
 import { ContactDialogProvider } from "@/components/contact-dialog-context";
@@ -8,14 +8,14 @@ import { Nav } from "@/components/nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const overpass = Overpass({
-  variable: "--font-overpass",
+const funnelDisplay = Funnel_Display({
+  variable: "--font-funnel-display",
   subsets: ["latin"],
   display: "swap",
 });
 
-const overpassMono = Overpass_Mono({
-  variable: "--font-overpass-mono",
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -44,7 +44,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${overpass.variable} ${overpassMono.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -54,13 +54,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ActiveSectionProvider>
             <ContactDialogProvider>
-              <Toaster
-                position="bottom-right"
-                richColors
-                toastOptions={{
-                  classNames: { toast: "rounded-sm! shadow-none!" },
-                }}
-              />
+              <Toaster position="bottom-right" richColors />
               <Nav />
               <div className="flex-1">{children}</div>
               <Footer />

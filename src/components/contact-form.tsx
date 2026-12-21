@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2, Send } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
+  const fieldId = useId();
   const [isPending, setIsPending] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -49,55 +50,51 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
         <div>
-          <Label htmlFor="name" className="mb-2 block">
+          <Label htmlFor={`${fieldId}-name`} className="mb-2 block">
             Name
           </Label>
           <Input
-            id="name"
+            id={`${fieldId}-name`}
             name="name"
             placeholder="John Doe"
             required
             disabled={isPending}
-            autoComplete="off"
+            autoComplete="name"
           />
         </div>
 
         <div>
-          <Label htmlFor="email" className="mb-2 block">
+          <Label htmlFor={`${fieldId}-email`} className="mb-2 block">
             Email
           </Label>
           <Input
-            id="email"
+            id={`${fieldId}-email`}
             name="email"
             type="email"
             placeholder="john@example.com"
             required
             disabled={isPending}
-            autoComplete="off"
+            autoComplete="email"
           />
         </div>
       </div>
 
       <div>
-        <Label htmlFor="message" className="mb-2 block">
+        <Label htmlFor={`${fieldId}-message`} className="mb-2 block">
           Message
         </Label>
         <Textarea
-          id="message"
+          id={`${fieldId}-message`}
           name="message"
           placeholder="Hi Nahid, I'd love to discuss..."
-          className="min-h-[120px] resize-none"
+          className="min-h-32 resize-none"
           required
           disabled={isPending}
           autoComplete="off"
         />
       </div>
 
-      <Button
-        type="submit"
-        className="h-11 w-full gap-2 text-base"
-        disabled={isPending}
-      >
+      <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? (
           <>
             <Loader2 className="size-4 animate-spin" />
@@ -106,7 +103,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         ) : (
           <>
             <Send className="size-4" />
-            Send Message
+            Send message
           </>
         )}
       </Button>

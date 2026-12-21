@@ -1,72 +1,49 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { DictationDemo } from "@/components/demos/dictation-demo";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { type Product, products } from "@/data/products";
-import { formatDuration, formatRange } from "@/lib/dates";
-import { cn } from "@/lib/utils";
 
-function ProductPhase({ product }: { product: Product }) {
-  const isActive = product.endDate === null;
-
+function ProductFeature({ product }: { product: Product }) {
   return (
     <li
       id={product.id}
-      className="group grid scroll-mt-14 gap-x-8 border-t border-foreground pt-8 md:grid-cols-[13rem_1fr]"
+      className="grid scroll-mt-20 items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20"
     >
-      <h3 className="text-2xl font-extrabold tracking-tight decoration-4 underline-offset-8 group-target:underline md:col-start-2 md:text-3xl">
-        {product.name}
-      </h3>
+      <div>
+        <h3 className="text-3xl font-bold tracking-tight md:text-5xl">
+          {product.name}
+        </h3>
+        <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">
+          {product.summary}
+        </p>
+        <p className="mt-3 text-muted-foreground">{product.audience}</p>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 text-sm md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:block md:text-right">
-        <p className="readout font-semibold">
-          {formatRange(product.startDate, product.endDate)}
-        </p>
-        <p className="readout text-muted-foreground">
-          {formatDuration(product.startDate, product.endDate)}
-        </p>
-        <p className="flex items-center gap-2 md:mt-2 md:justify-end">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "size-2.5",
-              isActive ? "bg-signal-green" : "bg-signal-red",
-            )}
-          />
-          {isActive ? "Active" : "Ended"}
-        </p>
-      </div>
-
-      <div className="mt-3 md:col-start-2 md:mt-2">
-        <p className="max-w-[65ch] leading-relaxed">{product.summary}</p>
-        <p className="mt-2 max-w-[65ch] text-sm text-muted-foreground">
-          {product.audience}
-        </p>
-
-        <Button size="lg" className="mt-6 h-11 px-5 text-base" asChild>
+        <Button size="lg" className="mt-8" asChild>
           <Link href={product.href}>
             How it works and the downloads
             <ArrowRight data-icon="inline-end" />
           </Link>
         </Button>
       </div>
+
+      <DictationDemo />
     </li>
   );
 }
 
 export function Products() {
   return (
-    <Section id="products" className="border-t border-foreground">
-      <h2 className="text-4xl font-black tracking-tight md:text-5xl">
-        Products
-      </h2>
-      <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">
+    <Section id="products" className="bg-panel">
+      <h2 className="section-title">Products</h2>
+      <p className="mt-4 max-w-[55ch] text-lg text-muted-foreground">
         Alongside the job, I build one product, free for everyone.
       </p>
 
-      <ul className="mt-10">
+      <ul className="mt-10 md:mt-14">
         {products.map((product) => (
-          <ProductPhase key={product.id} product={product} />
+          <ProductFeature key={product.id} product={product} />
         ))}
       </ul>
     </Section>

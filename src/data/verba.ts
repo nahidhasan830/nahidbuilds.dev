@@ -1,18 +1,3 @@
-export type SamplePhase = "you" | "verba";
-
-export interface SampleLine {
-  phase: SamplePhase;
-  time: string;
-  speaker: string;
-  text?: readonly string[];
-}
-
-export interface Sample {
-  title: string;
-  note: string;
-  lines: readonly SampleLine[];
-}
-
 export interface Engine {
   id: string;
   name: string;
@@ -33,54 +18,6 @@ export interface Download {
 const updatesUrl = "https://verba-updates.milufiles.workers.dev";
 const windowsUrl =
   "https://pub-c0c0a75ff0bf4e53be538ba73581f2b3.r2.dev/windows";
-
-const smartSample: Sample = {
-  title: "Example dictation",
-  note: "Smart engine",
-  lines: [
-    {
-      phase: "you",
-      time: "0.0 s",
-      speaker: "You hold the key and say",
-      text: [
-        "\u201cuh so the meeting is on, on january fifth at three thirty pm, send the invite to sam at example dot com\u201d",
-      ],
-    },
-    { phase: "you", time: "6.8 s", speaker: "You let go" },
-    {
-      phase: "verba",
-      time: "8.0 s",
-      speaker: "Verba types",
-      text: [
-        "So the meeting is on January 5th at 3:30 PM. Send the invite to sam@example.com.",
-      ],
-    },
-  ],
-};
-
-const commandSample: Sample = {
-  title: "Example command",
-  note: "Nothing selected",
-  lines: [
-    {
-      phase: "you",
-      time: "0.0 s",
-      speaker: "You say, in Command",
-      text: ["\u201cwrite a sick-day email to Alex\u201d"],
-    },
-    { phase: "you", time: "2.4 s", speaker: "You let go" },
-    {
-      phase: "verba",
-      time: "4.2 s",
-      speaker: "Verba types",
-      text: [
-        "Hi Alex,",
-        "I'm not feeling well today, so I'm taking a sick day. I'll catch up on anything urgent tomorrow.",
-        "Best, Nahid",
-      ],
-    },
-  ],
-};
 
 const engines: Engine[] = [
   { id: "basic", name: "Basic", seconds: 0.33, readout: "~0.3 s" },
@@ -134,8 +71,19 @@ export const verba = {
     { label: "Languages", value: "59" },
   ],
 
-  smartSample,
-  commandSample,
+  spokenExample:
+    "\u201cuh so the meeting is on, on january fifth at three thirty pm, send the invite to sam at example dot com\u201d",
+  typedExample:
+    "So the meeting is on January 5th at 3:30 PM. Send the invite to sam@example.com.",
+
+  commandExample: {
+    spoken: "\u201cwrite a sick-day email to Alex\u201d",
+    typed: [
+      "Hi Alex,",
+      "I'm not feeling well today, so I'm taking a sick day. I'll catch up on anything urgent tomorrow.",
+      "Best, Nahid",
+    ],
+  },
 
   engines,
   engineAxisSeconds: 2,

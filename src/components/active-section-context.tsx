@@ -56,9 +56,13 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      if (currentSection && currentSection !== activeSection) {
+      if (currentSection !== activeSection) {
         setActiveSection(currentSection);
-        window.history.replaceState(null, "", `#${currentSection}`);
+        window.history.replaceState(
+          null,
+          "",
+          currentSection ? `#${currentSection}` : window.location.pathname,
+        );
       }
     };
 

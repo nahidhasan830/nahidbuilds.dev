@@ -4,70 +4,61 @@ import {
   type Experience as ExperienceData,
   experiences,
 } from "@/data/experience";
+import { siteConfig } from "@/data/site";
 import { formatDuration, formatRange } from "@/lib/dates";
-import { cn } from "@/lib/utils";
 
-function ExperiencePhase({ experience }: { experience: ExperienceData }) {
-  const isActive = experience.endDate === null;
-
+function MeasuredResults() {
   return (
-    <li
-      id={experience.id}
-      className="group grid scroll-mt-14 grid-cols-[0.5rem_1fr] gap-x-4 md:grid-cols-[13rem_0.625rem_1fr] md:gap-x-8"
-    >
-      <div className="col-start-2 row-start-1 pt-8 md:col-start-3 md:pt-10">
-        <h3 className="text-2xl font-extrabold tracking-tight decoration-4 underline-offset-8 group-target:underline md:text-3xl">
-          {experience.role}
-        </h3>
-        <p className="mt-1 font-semibold">{experience.company}</p>
-        <p className="text-sm text-muted-foreground">
-          {experience.location}, {experience.locationType}
+    <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
+      {siteConfig.results.map((result) => (
+        <div
+          key={result.label}
+          className="flex flex-col-reverse justify-end border-t pt-3"
+        >
+          <dt className="mt-1 text-sm text-muted-foreground">{result.label}</dt>
+          <dd className="font-heading text-2xl font-bold tracking-tight">
+            {result.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Role({ experience }: { experience: ExperienceData }) {
+  return (
+    <li id={experience.id} className="scroll-mt-20">
+      <div className="flex flex-col gap-x-8 gap-y-1 border-b-2 border-foreground pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h3 className="text-2xl font-bold tracking-tight md:text-3xl">
+            {experience.role}
+          </h3>
+          <p className="mt-1 font-medium">{experience.company}</p>
+          <p className="text-sm text-muted-foreground">
+            {experience.location}, {experience.locationType}
+          </p>
+        </div>
+        <p className="text-sm tabular-nums sm:text-right">
+          <span className="font-semibold">
+            {formatRange(experience.startDate, experience.endDate)}
+          </span>
+          <span className="ml-3 text-muted-foreground sm:ml-0 sm:block">
+            {formatDuration(experience.startDate, experience.endDate)}
+          </span>
         </p>
       </div>
 
-      <div className="col-start-2 row-start-2 mt-2 flex flex-wrap items-center gap-x-3 text-sm md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:block md:pt-10 md:text-right">
-        <p className="readout font-semibold">
-          {formatRange(experience.startDate, experience.endDate)}
-        </p>
-        <p className="readout text-muted-foreground">
-          {formatDuration(experience.startDate, experience.endDate)}
-        </p>
-        <p className="flex items-center gap-2 md:mt-2 md:justify-end">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "size-2.5",
-              isActive ? "bg-signal-green" : "bg-signal-red",
-            )}
-          />
-          {isActive ? "Active" : "Ended"}
-        </p>
-      </div>
+      <ul className="divide-y">
+        {experience.achievements.map((achievement) => (
+          <li key={achievement} className="py-4 leading-relaxed">
+            <FormattedText text={achievement} />
+          </li>
+        ))}
+      </ul>
 
-      <div
-        aria-hidden="true"
-        className="col-start-1 row-span-3 row-start-1 flex flex-col md:col-start-2 md:row-span-2"
-      >
-        {!isActive && <span className="h-6 bg-signal-amber" />}
-        <span className="flex-1 bg-signal-green" />
-      </div>
-
-      <div className="col-start-2 row-start-3 pb-12 md:col-start-3 md:row-start-2 md:pb-16">
-        <ul className="mt-5 max-w-[70ch] border-t border-border">
-          {experience.achievements.map((achievement) => (
-            <li
-              key={achievement}
-              className="border-b border-border py-3 leading-relaxed"
-            >
-              <FormattedText text={achievement} />
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-4 max-w-[70ch] text-sm text-muted-foreground">
-          {experience.techStack.join(", ")}
-        </p>
-      </div>
+      <p className="border-t pt-4 text-sm text-muted-foreground">
+        {experience.techStack.join(", ")}
+      </p>
     </li>
   );
 }
@@ -75,14 +66,18 @@ function ExperiencePhase({ experience }: { experience: ExperienceData }) {
 export function Experience() {
   return (
     <Section id="experience">
-      <h2 className="text-4xl font-black tracking-tight md:text-5xl">
-        Experience
-      </h2>
-      <ol className="mt-6">
-        {experiences.map((experience) => (
-          <ExperiencePhase key={experience.id} experience={experience} />
-        ))}
-      </ol>
+      <div className="grid gap-14 lg:grid-cols-[22rem_1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="section-title">Experience</h2>
+          <MeasuredResults />
+        </div>
+
+        <ol className="space-y-16">
+          {experiences.map((experience) => (
+            <Role key={experience.id} experience={experience} />
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

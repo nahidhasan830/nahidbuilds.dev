@@ -129,17 +129,12 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 items-center gap-2 border border-foreground px-2.5 text-sm font-semibold transition-colors duration-150 hover:bg-muted"
+        className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
       >
         <span>Search</span>
-        <span className="flex items-center gap-1">
-          <kbd className="bg-foreground px-1.5 py-0.5 font-mono text-xs text-background">
-            {isMac ? "⌘" : "Ctrl"}
-          </kbd>
-          <kbd className="bg-foreground px-1.5 py-0.5 font-mono text-xs text-background">
-            K
-          </kbd>
-        </span>
+        <kbd className="rounded-sm bg-muted px-1.5 py-0.5 font-sans text-xs">
+          {isMac ? "⌘K" : "Ctrl K"}
+        </kbd>
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>

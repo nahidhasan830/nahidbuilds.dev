@@ -3,7 +3,6 @@
 import { Mail } from "lucide-react";
 import { useContactDialog } from "@/components/contact-dialog-context";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 type ContactButtonProps = Pick<ButtonProps, "variant" | "className"> & {
   label?: string;
@@ -20,7 +19,7 @@ export function ContactButton({
     <Button
       size="lg"
       variant={variant}
-      className={cn("h-11 px-5 text-base", className)}
+      className={className}
       onClick={openContactDialog}
     >
       <Mail data-icon="inline-start" />
