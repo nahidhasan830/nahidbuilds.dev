@@ -28,6 +28,7 @@ export type NavItem = {
   icon: "home" | "folder" | "user" | "file" | "mail" | "mic" | "phone";
   keywords?: string[];
   showInNav?: boolean;
+  isOpenForWork?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -55,6 +56,7 @@ export const navItems: NavItem[] = [
     href: "/#services",
     icon: "phone",
     keywords: ["hvac", "missed calls", "phone", "agent", "heating", "cooling"],
+    isOpenForWork: true,
   },
   {
     label: "Experience",

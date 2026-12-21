@@ -28,6 +28,22 @@ function useIsActive() {
   };
 }
 
+function OpenForWorkDot({ className }: { className?: string }) {
+  return (
+    <span className={cn("relative size-2.5 shrink-0", className)}>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 animate-ping rounded-full bg-field"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full bg-field"
+      />
+      <span className="sr-only">Open for work</span>
+    </span>
+  );
+}
+
 export function Nav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -73,11 +89,12 @@ export function Nav() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 hover:bg-muted",
+                    "flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors duration-150 hover:bg-muted",
                     isActive(item.href) && "bg-muted",
                   )}
                 >
                   {item.label}
+                  {item.isOpenForWork && <OpenForWorkDot />}
                 </Link>
               </li>
             ))}
@@ -123,7 +140,12 @@ export function Nav() {
                   className="flex min-h-16 items-center justify-between font-heading text-3xl font-bold tracking-tight"
                   onClick={() => setIsOpen(false)}
                 >
-                  {item.label}
+                  <span className="flex items-center gap-4">
+                    {item.label}
+                    {item.isOpenForWork && (
+                      <OpenForWorkDot className="size-3.5" />
+                    )}
+                  </span>
                   <ArrowRight
                     aria-hidden="true"
                     className="size-5 text-muted-foreground"

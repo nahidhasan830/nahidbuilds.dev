@@ -4,8 +4,9 @@ export interface CallLine {
 }
 
 export interface SampleCall {
-  id: string;
+  id: "tune-up" | "no-heat" | "gas-smell";
   label: string;
+  summary: string;
   lines: CallLine[];
   outcome: string;
   details: string;
@@ -15,6 +16,7 @@ const sampleCalls: SampleCall[] = [
   {
     id: "tune-up",
     label: "Tune-up",
+    summary: "Books a routine visit",
     lines: [
       { speaker: "caller", text: "Hi, I'd like to get my furnace checked." },
       {
@@ -29,6 +31,7 @@ const sampleCalls: SampleCall[] = [
   {
     id: "no-heat",
     label: "No heat",
+    summary: "Flags it for your on-call technician",
     lines: [
       {
         speaker: "caller",
@@ -46,6 +49,7 @@ const sampleCalls: SampleCall[] = [
   {
     id: "gas-smell",
     label: "Gas smell",
+    summary: "Sends everyone outside to call 911",
     lines: [
       { speaker: "caller", text: "I smell gas near the furnace." },
       {

@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { ContactButton } from "@/components/contact-button";
 import { CallDemo } from "@/components/demos/call-demo";
 import { Section } from "@/components/ui/section";
@@ -6,25 +5,30 @@ import { missedCallService } from "@/data/services";
 
 export function Services() {
   return (
-    <Section id="services">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <div>
-          <h2 className="section-title">{missedCallService.title}</h2>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed">
-            {missedCallService.summary}
-          </p>
-          <ul className="mt-6 max-w-[52ch] space-y-3">
-            {missedCallService.points.map((point) => (
-              <li key={point} className="flex gap-3">
-                <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-                {point}
-              </li>
-            ))}
-          </ul>
-          <ContactButton label="Ask for a demo" className="mt-8" />
-        </div>
+    <Section id="services" className="on-field">
+      <div className="text-center">
+        <h2 className="mx-auto max-w-[19ch] text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] leading-[0.98] font-bold tracking-[-0.035em]">
+          {missedCallService.title}
+        </h2>
+        <p className="mx-auto mt-6 max-w-[62ch] text-lg leading-relaxed">
+          {missedCallService.summary}
+        </p>
+      </div>
 
+      <div className="mt-14">
         <CallDemo />
+      </div>
+
+      <ul className="mt-14 grid gap-6 border-t-2 border-deep pt-8 text-lg font-medium md:grid-cols-3 md:gap-8">
+        {missedCallService.points.map((point) => (
+          <li key={point} className="text-pretty">
+            {point}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-12 text-center">
+        <ContactButton label="Ask for a demo" />
       </div>
     </Section>
   );
