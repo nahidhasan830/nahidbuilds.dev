@@ -7,6 +7,7 @@ import {
   Mail,
   Mic,
   Moon,
+  Phone,
   Sun,
   User,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const iconMap = {
   file: FileText,
   mail: Mail,
   mic: Mic,
+  phone: Phone,
 } as const;
 
 type CommandAction = {

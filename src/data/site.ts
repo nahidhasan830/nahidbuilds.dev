@@ -25,7 +25,7 @@ export const siteConfig = {
 export type NavItem = {
   label: string;
   href: string;
-  icon: "home" | "folder" | "user" | "file" | "mail" | "mic";
+  icon: "home" | "folder" | "user" | "file" | "mail" | "mic" | "phone";
   keywords?: string[];
   showInNav?: boolean;
 };
@@ -49,6 +49,12 @@ export const navItems: NavItem[] = [
     href: "/#products",
     icon: "mic",
     keywords: ["verba", "dictation", "voice", "speech", "download", "free"],
+  },
+  {
+    label: "Services",
+    href: "/#services",
+    icon: "phone",
+    keywords: ["hvac", "missed calls", "phone", "agent", "heating", "cooling"],
   },
   {
     label: "Experience",
