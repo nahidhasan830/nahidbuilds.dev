@@ -34,7 +34,7 @@ const plans: ServicePlan[] = [
     period: "for 7 days",
     audience: "See what it catches before you pay.",
     features: [
-      "Up to 200 minutes of calls",
+      "Up to 100 minutes of calls",
       "Everything the Full plan does",
       "One page at the end showing every call it caught",
     ],
