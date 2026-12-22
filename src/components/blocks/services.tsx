@@ -1,3 +1,4 @@
+import { Pricing } from "@/components/blocks/pricing";
 import { ContactButton } from "@/components/contact-button";
 import { CallDemo } from "@/components/demos/call-demo";
 import { Section } from "@/components/ui/section";
@@ -27,7 +28,9 @@ export function Services() {
         ))}
       </ul>
 
-      <div className="mt-12 text-center">
+      <Pricing />
+
+      <div className="mt-14 text-center">
         <ContactButton label="Ask for a demo" />
       </div>
     </Section>

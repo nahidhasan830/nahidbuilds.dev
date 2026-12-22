@@ -12,6 +12,93 @@ export interface SampleCall {
   details: string;
 }
 
+export interface ServicePlan {
+  name: string;
+  price: string;
+  period: string;
+  audience: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export interface IncludedService {
+  id: "setup" | "maintenance" | "support" | "updates" | "number" | "report";
+  title: string;
+  description: string;
+}
+
+const plans: ServicePlan[] = [
+  {
+    name: "Free trial",
+    price: "$0",
+    period: "for 7 days",
+    audience: "See what it catches before you pay.",
+    features: [
+      "Up to 200 minutes of calls",
+      "Everything the Full plan does",
+      "One page at the end showing every call it caught",
+    ],
+  },
+  {
+    name: "Starter",
+    price: "$249",
+    period: "a month",
+    audience: "For a small team, up to about 15 missed calls a week.",
+    features: [
+      "200 minutes a month, about 65 calls of 3 minutes",
+      "Takes the name, number, address and problem",
+      "Flags urgent calls for your on-call technician",
+      "Extra minutes $1 each",
+    ],
+  },
+  {
+    name: "Full",
+    price: "$497",
+    period: "a month",
+    audience: "For a busy phone, with the visits booked for you.",
+    features: [
+      "500 minutes a month, about 165 calls of 3 minutes",
+      "Everything in Starter",
+      "Books visits into your calendar",
+      "Extra minutes $0.50 each",
+    ],
+    highlighted: true,
+  },
+];
+
+const included: IncludedService[] = [
+  {
+    id: "setup",
+    title: "Setup and training",
+    description: "I build the agent and train it on your company.",
+  },
+  {
+    id: "maintenance",
+    title: "Maintenance",
+    description: "I check its calls and fix any wrong answers.",
+  },
+  {
+    id: "support",
+    title: "Support",
+    description: "You write to me directly, and I answer myself.",
+  },
+  {
+    id: "updates",
+    title: "Updates",
+    description: "New hours, prices or services? Tell me and I change them.",
+  },
+  {
+    id: "number",
+    title: "Phone number",
+    description: "The agent's own US number is in the price.",
+  },
+  {
+    id: "report",
+    title: "Monthly report",
+    description: "The calls it answered and what came of them.",
+  },
+];
+
 const sampleCalls: SampleCall[] = [
   {
     id: "tune-up",
@@ -73,4 +160,11 @@ export const missedCallService = {
     "You try one built for your company before you pay anything.",
   ],
   sampleCalls,
+  pricing: {
+    title: "Try it free, then pick a plan.",
+    terms: "No setup fee and no contract. Stop any month.",
+    includedTitle: "Both monthly plans include",
+    plans,
+    included,
+  },
 } as const;
