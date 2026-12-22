@@ -219,6 +219,24 @@ const questions = {
   ],
 };
 
+const preview = {
+  name: "Missed calls for HVAC companies",
+  rows: [
+    {
+      label: "The problem",
+      text: "A homeowner with no heat calls after hours. Nobody picks up, so they call the next company.",
+    },
+    {
+      label: "What I run",
+      text: "An AI phone agent that answers those calls, takes the job details and flags the urgent ones.",
+    },
+    {
+      label: "The price",
+      text: "Free for 7 days, then from $249 a month.",
+    },
+  ],
+};
+
 export const missedCallService = {
   href: "/services/missed-calls",
   title: "I answer the calls your HVAC company misses.",
@@ -229,6 +247,7 @@ export const missedCallService = {
     "It never makes up a price or promises an arrival time.",
     "You try one built for your company before you pay anything.",
   ],
+  preview,
   sampleCalls,
   steps,
   questions,

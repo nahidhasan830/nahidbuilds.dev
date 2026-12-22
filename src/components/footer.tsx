@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { ContactForm } from "@/components/contact-form";
 import { SocialLinks } from "@/components/social-links";
-import { footerNavItems, siteConfig } from "@/data/site";
+import { siteConfig, visibleNavItems } from "@/data/site";
 
 export function Footer() {
   return (
@@ -35,7 +35,7 @@ export function Footer() {
             aria-label="Footer"
             className="-mx-3 flex flex-wrap text-sm font-medium"
           >
-            {footerNavItems.map((item) => (
+            {visibleNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

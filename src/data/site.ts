@@ -30,7 +30,6 @@ export type NavItem = {
   icon: "home" | "folder" | "user" | "file" | "mail" | "mic" | "phone";
   keywords?: string[];
   showInNav?: boolean;
-  showInFooter?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -54,12 +53,10 @@ export const navItems: NavItem[] = [
     keywords: ["verba", "dictation", "voice", "speech", "download", "free"],
   },
   {
-    label: "Missed calls service",
-    href: missedCallService.href,
+    label: "Services",
+    href: "/#services",
     icon: "phone",
-    keywords: ["services", "hvac", "phone", "agent", "heating", "cooling"],
-    showInNav: false,
-    showInFooter: true,
+    keywords: ["missed calls", "hvac", "phone", "agent", "heating", "cooling"],
   },
   {
     label: "Experience",
@@ -83,10 +80,6 @@ export const navItems: NavItem[] = [
 
 export const visibleNavItems = navItems.filter(
   (item) => item.showInNav !== false,
-);
-
-export const footerNavItems = navItems.filter(
-  (item) => item.showInNav !== false || item.showInFooter,
 );
 
 export const serviceNavItems: Pick<NavItem, "label" | "href">[] = [
