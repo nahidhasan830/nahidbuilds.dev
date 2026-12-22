@@ -150,7 +150,77 @@ const sampleCalls: SampleCall[] = [
   },
 ];
 
+const steps = {
+  title: "From first message to real calls",
+  intro:
+    "You hear it work before it touches your phone line, and you see what it caught before you pay.",
+  items: [
+    {
+      title: "You send me your website",
+      description:
+        "I build an agent for your company and train it on your repairs, the towns you cover, your hours and how you handle emergencies.",
+    },
+    {
+      title: "You talk to it",
+      description:
+        "I send you a private page where you can talk to it in your browser. Try to trip it up. Nothing changes on your phone yet.",
+    },
+    {
+      title: "It takes your missed calls for 7 days, free",
+      description:
+        "You keep your number and forward only the calls nobody picks up. I read every call each day and fix any wrong answer.",
+    },
+    {
+      title: "You see what it caught, then decide",
+      description:
+        "You get one page with every call it answered and every visit it booked. Pick a plan, or stop and owe nothing.",
+    },
+  ],
+};
+
+const questions = {
+  title: "Questions owners ask",
+  items: [
+    {
+      question: "Do I need a new phone number or a new phone system?",
+      answer:
+        "No. Customers call the number they already have, and your team picks up as usual. Your phone company forwards the calls nobody answers to the agent. Its own voicemail has to be off, or it picks up first. I walk you through it.",
+    },
+    {
+      question: "Will callers know it is an AI?",
+      answer:
+        "It talks in a natural voice and gets on with helping. If a caller asks, it tells the truth. It never claims to be a person.",
+    },
+    {
+      question: "What happens when a call is an emergency?",
+      answer:
+        "It marks the call urgent and takes the best number for your on-call technician to ring back. Before the trial, you and I agree how those calls reach that person. If someone smells gas, it sends them outside to call 911 and the gas company first.",
+    },
+    {
+      question: "Which calendar does it book into?",
+      answer:
+        "Google Calendar. It offers only the times you have open. If you use something else, tell me and I will check it before the trial. Booking is part of the free trial and the Full plan.",
+    },
+    {
+      question: "What if I go over my minutes?",
+      answer:
+        "On a monthly plan it keeps answering, and extra minutes cost $1 each on Starter or $0.50 each on Full. The free trial stops at 100 minutes, so it can never turn into a bill.",
+    },
+    {
+      question: "Are the calls recorded?",
+      answer:
+        "Some US states need everyone on a call to agree to a recording. I check your state before the trial and set the greeting to tell callers when a call is recorded.",
+    },
+    {
+      question: "How do I stop?",
+      answer:
+        "Turn off the call forwarding and your phone works the way it did before. There is no contract, so you can stop any month.",
+    },
+  ],
+};
+
 export const missedCallService = {
+  href: "/services/missed-calls",
   title: "I answer the calls your HVAC company misses.",
   summary:
     "When nobody can pick up, an AI phone agent I set up for your company answers. It finds out what's wrong, takes the name, number and address, books routine visits and flags the urgent ones.",
@@ -160,6 +230,8 @@ export const missedCallService = {
     "You try one built for your company before you pay anything.",
   ],
   sampleCalls,
+  steps,
+  questions,
   pricing: {
     title: "Try it free, then pick a plan.",
     terms: "No setup fee and no contract. Stop any month.",

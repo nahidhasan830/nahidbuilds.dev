@@ -10,7 +10,8 @@ import { CommandPalette } from "@/components/command-palette";
 import { useContactDialog } from "@/components/contact-dialog-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { siteConfig, visibleNavItems } from "@/data/site";
+import { missedCallService } from "@/data/services";
+import { serviceNavItems, siteConfig, visibleNavItems } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 function useIsActive() {
@@ -28,28 +29,15 @@ function useIsActive() {
   };
 }
 
-function OpenForWorkDot({ className }: { className?: string }) {
-  return (
-    <span className={cn("relative size-2.5 shrink-0", className)}>
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 animate-ping rounded-full bg-field"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 rounded-full bg-field"
-      />
-      <span className="sr-only">Open for work</span>
-    </span>
-  );
-}
-
 export function Nav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const previousPathname = useRef(pathname);
   const isActive = useIsActive();
   const { openContactDialog } = useContactDialog();
+  const isServicePage = pathname === missedCallService.href;
+  const items = isServicePage ? serviceNavItems : visibleNavItems;
+  const contactLabel = isServicePage ? "Ask for a demo" : "Send a message";
 
   useEffect(() => {
     if (previousPathname.current !== pathname) {
@@ -84,7 +72,7 @@ export function Nav() {
           <BrandMark />
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {visibleNavItems.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -94,7 +82,6 @@ export function Nav() {
                   )}
                 >
                   {item.label}
-                  {item.isOpenForWork && <OpenForWorkDot />}
                 </Link>
               </li>
             ))}
@@ -104,7 +91,7 @@ export function Nav() {
             <CommandPalette />
             <ThemeToggle />
             <Button className="ml-2 h-10 px-4" onClick={openContactDialog}>
-              Send a message
+              {contactLabel}
             </Button>
           </div>
 
@@ -133,19 +120,14 @@ export function Nav() {
       >
         <nav aria-label="Mobile" className="page-container flex-1 py-4">
           <ul>
-            {visibleNavItems.map((item) => (
+            {items.map((item) => (
               <li key={item.href} className="border-b">
                 <Link
                   href={item.href}
                   className="flex min-h-16 items-center justify-between font-heading text-3xl font-bold tracking-tight"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="flex items-center gap-4">
-                    {item.label}
-                    {item.isOpenForWork && (
-                      <OpenForWorkDot className="size-3.5" />
-                    )}
-                  </span>
+                  {item.label}
                   <ArrowRight
                     aria-hidden="true"
                     className="size-5 text-muted-foreground"
@@ -164,13 +146,15 @@ export function Nav() {
               openContactDialog();
             }}
           >
-            Send a message
+            {contactLabel}
           </Button>
-          <Button size="lg" variant="outline" asChild>
-            <a href={siteConfig.resumeUrl} download>
-              Download resume
-            </a>
-          </Button>
+          {!isServicePage && (
+            <Button size="lg" variant="outline" asChild>
+              <a href={siteConfig.resumeUrl} download>
+                Download resume
+              </a>
+            </Button>
+          )}
         </div>
       </div>
     </>

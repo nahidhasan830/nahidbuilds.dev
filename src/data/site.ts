@@ -1,3 +1,5 @@
+import { missedCallService } from "@/data/services";
+
 export const siteConfig = {
   name: "Nahid Hasan",
   title: "Full-Stack Software Engineer",
@@ -28,7 +30,7 @@ export type NavItem = {
   icon: "home" | "folder" | "user" | "file" | "mail" | "mic" | "phone";
   keywords?: string[];
   showInNav?: boolean;
-  isOpenForWork?: boolean;
+  showInFooter?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -52,11 +54,12 @@ export const navItems: NavItem[] = [
     keywords: ["verba", "dictation", "voice", "speech", "download", "free"],
   },
   {
-    label: "Services",
-    href: "/#services",
+    label: "Missed calls service",
+    href: missedCallService.href,
     icon: "phone",
-    keywords: ["hvac", "missed calls", "phone", "agent", "heating", "cooling"],
-    isOpenForWork: true,
+    keywords: ["services", "hvac", "phone", "agent", "heating", "cooling"],
+    showInNav: false,
+    showInFooter: true,
   },
   {
     label: "Experience",
@@ -81,3 +84,14 @@ export const navItems: NavItem[] = [
 export const visibleNavItems = navItems.filter(
   (item) => item.showInNav !== false,
 );
+
+export const footerNavItems = navItems.filter(
+  (item) => item.showInNav !== false || item.showInFooter,
+);
+
+export const serviceNavItems: Pick<NavItem, "label" | "href">[] = [
+  { label: "Sample calls", href: `${missedCallService.href}#sample-calls` },
+  { label: "How it works", href: `${missedCallService.href}#how-it-works` },
+  { label: "Pricing", href: `${missedCallService.href}#pricing` },
+  { label: "Questions", href: `${missedCallService.href}#questions` },
+];
