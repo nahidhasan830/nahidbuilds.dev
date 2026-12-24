@@ -36,7 +36,9 @@ export function Nav() {
   const isActive = useIsActive();
   const { openContactDialog } = useContactDialog();
   const isServicePage = pathname === missedCallService.href;
-  const items = isServicePage ? serviceNavItems : visibleNavItems;
+  const isDemoPage = pathname.startsWith("/demo/");
+  const pageItems = isServicePage ? serviceNavItems : visibleNavItems;
+  const items = isDemoPage ? [] : pageItems;
   const contactLabel = isServicePage ? "Ask for a demo" : "Send a message";
 
   useEffect(() => {
@@ -97,16 +99,22 @@ export function Nav() {
 
           <div className="-mr-2 flex items-center lg:hidden">
             <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-menu"
-            >
-              {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-            </Button>
+            {!isDemoPage && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+              >
+                {isOpen ? (
+                  <X className="size-5" />
+                ) : (
+                  <Menu className="size-5" />
+                )}
+              </Button>
+            )}
           </div>
         </nav>
       </header>
