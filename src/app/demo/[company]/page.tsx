@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ReloadOnCallFailure } from "@/components/reload-on-call-failure";
+import { CallFailureNotice } from "@/components/call-failure-notice";
+import { CallWidget } from "@/components/call-widget";
 import { demoScenarios, demos } from "@/data/demos";
 
 type DemoPageProps = {
@@ -48,7 +49,8 @@ export default async function DemoPage({ params }: DemoPageProps) {
           <h2 className="text-2xl font-bold tracking-tight">
             Call it like a customer would
           </h2>
-          <div data-dialora-widget={demo.widgetKey} className="mt-4 min-h-64" />
+          <CallWidget widgetKey={demo.widgetKey} />
+          <CallFailureNotice />
           <p className="mt-4 text-sm leading-relaxed">
             Your browser will ask for the microphone. The call is recorded so I
             can improve the agent. Visits go to a test calendar, not to yours.
@@ -71,7 +73,6 @@ export default async function DemoPage({ params }: DemoPageProps) {
           </ul>
         </section>
       </div>
-      <ReloadOnCallFailure />
       <script
         async
         src="https://app.nahidbuilds.dev/widget.js"
