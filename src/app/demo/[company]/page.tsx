@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ReloadOnCallFailure } from "@/components/reload-on-call-failure";
 import { demoScenarios, demos } from "@/data/demos";
 
 type DemoPageProps = {
@@ -70,6 +71,7 @@ export default async function DemoPage({ params }: DemoPageProps) {
           </ul>
         </section>
       </div>
+      <ReloadOnCallFailure />
       <script
         async
         src="https://app.nahidbuilds.dev/widget.js"
