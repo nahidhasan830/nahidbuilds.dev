@@ -39,7 +39,7 @@ export default async function DemoPage({ params }: DemoPageProps) {
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed">
             Your site says a person answers {demo.phoneHours}. I built this AI
             agent for the calls that come after that. It learned your services,
-            towns, hours and prices from your site on {demo.readOn}.
+            towns and hours from your site on {demo.readOn}.
           </p>
         </div>
 
